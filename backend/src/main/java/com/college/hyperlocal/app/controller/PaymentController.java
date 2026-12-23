@@ -4,13 +4,17 @@ import com.college.hyperlocal.app.dto.PaymentResponse;
 import com.college.hyperlocal.app.model.entity.Booking;
 import com.college.hyperlocal.app.model.entity.Payment;
 import com.college.hyperlocal.app.service.BookingService;
+import com.college.hyperlocal.app.service.OwnershipAuthorizationService;
 import com.college.hyperlocal.app.service.PaymentService;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Locale;
 
 @RestController
 @RequestMapping("/api/payments")
@@ -18,21 +22,27 @@ public class PaymentController {
 
     private final PaymentService paymentService;
     private final BookingService bookingService;
+    private final OwnershipAuthorizationService authorizationService;
 
     public PaymentController(
             PaymentService paymentService,
-            BookingService bookingService) {
+            BookingService bookingService,
+            OwnershipAuthorizationService authorizationService) {
 
         this.paymentService = paymentService;
         this.bookingService = bookingService;
+        this.authorizationService = authorizationService;
     }
 
     @GetMapping
-    public ResponseEntity<List<PaymentResponse>> getAllPayments() {
+    public ResponseEntity<List<PaymentResponse>> getAllPayments(
+            Authentication authentication) {
 
         List<PaymentResponse> response =
                 paymentService.getAllPayments()
                         .stream()
+                        .filter(payment -> authorizationService
+                                .canAccessPayment(payment, authentication))
                         .map(this::toResponse)
                         .toList();
 
@@ -41,18 +51,31 @@ public class PaymentController {
 
     @GetMapping("/{id}")
     public ResponseEntity<PaymentResponse> getPaymentById(
-            @PathVariable Long id) {
+            @PathVariable Long id,
+            Authentication authentication) {
 
-        return paymentService.findById(id)
-                .map(payment ->
-                        ResponseEntity.ok(toResponse(payment)))
-                .orElseGet(() ->
-                        ResponseEntity.notFound().build());
+        var payment = paymentService.findById(id);
+        if (payment.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+        authorizationService.require(
+                authorizationService.canAccessPayment(
+                        payment.get(), authentication));
+        return ResponseEntity.ok(toResponse(payment.get()));
     }
 
     @GetMapping("/booking/{bookingId}")
     public ResponseEntity<PaymentResponse> getPaymentByBooking(
-            @PathVariable Long bookingId) {
+            @PathVariable Long bookingId,
+            Authentication authentication) {
+
+        var booking = bookingService.findById(bookingId);
+        if (booking.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+        authorizationService.require(
+                authorizationService.canAccessBooking(
+                        booking.get(), authentication));
 
         return paymentService.findByBookingId(bookingId)
                 .map(payment ->
@@ -63,11 +86,14 @@ public class PaymentController {
 
     @GetMapping("/status/{status}")
     public ResponseEntity<List<PaymentResponse>> getPaymentsByStatus(
-            @PathVariable String status) {
+            @PathVariable String status,
+            Authentication authentication) {
 
         List<PaymentResponse> response =
                 paymentService.findByStatus(status)
                         .stream()
+                        .filter(payment -> authorizationService
+                                .canAccessPayment(payment, authentication))
                         .map(this::toResponse)
                         .toList();
 
@@ -77,11 +103,8 @@ public class PaymentController {
     @PostMapping("/booking/{bookingId}")
     public ResponseEntity<PaymentResponse> createPayment(
             @PathVariable Long bookingId,
-            @RequestBody Payment request) {
-
-        if (paymentService.existsByBookingId(bookingId)) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).build();
-        }
+            @RequestBody Payment request,
+            Authentication authentication) {
 
         var booking = bookingService.findById(bookingId);
 
@@ -90,12 +113,40 @@ public class PaymentController {
         }
 
         Booking bookingEntity = booking.get();
+        authorizationService.require(
+                authorizationService.isCustomerOwner(
+                        bookingEntity.getServiceRequest().getCustomer().getId(),
+                        authentication));
 
-        request.setBooking(bookingEntity);
-        request.setStatus("COMPLETED");
+        if (paymentService.existsByBookingId(bookingId)) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
+        }
+
+        String bookingStatus = bookingEntity.getStatus();
+        if ("CANCELLED".equalsIgnoreCase(bookingStatus)
+                || "REJECTED".equalsIgnoreCase(bookingStatus)) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
+        }
+
+        if (request.getAmount() == null
+                || !Double.isFinite(request.getAmount())
+                || request.getAmount() <= 0) {
+            throw new IllegalArgumentException("Payment amount must be greater than zero");
+        }
+
+        if (request.getPaymentMethod() == null || request.getPaymentMethod().isBlank()) {
+            throw new IllegalArgumentException("Payment method is required");
+        }
+
+        Payment payment = new Payment();
+        payment.setBooking(bookingEntity);
+        payment.setAmount(request.getAmount());
+        payment.setPaymentMethod(request.getPaymentMethod().trim().toUpperCase(Locale.ROOT));
+        payment.setStatus("COMPLETED");
+        payment.setPaidAt(LocalDateTime.now());
 
         Payment savedPayment =
-                paymentService.savePayment(request);
+                paymentService.savePayment(payment);
 
         return ResponseEntity
                 .status(HttpStatus.CREATED)
@@ -105,10 +156,14 @@ public class PaymentController {
     @PutMapping("/{id}/status")
     public ResponseEntity<PaymentResponse> updatePaymentStatus(
             @PathVariable Long id,
-            @RequestParam String status) {
+            @RequestParam String status,
+            Authentication authentication) {
 
         return paymentService.findById(id)
                 .map(payment -> {
+                    authorizationService.require(
+                            authorizationService.canManagePayment(
+                                    payment, authentication));
 
                     payment.setStatus(status);
 
@@ -124,11 +179,16 @@ public class PaymentController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletePayment(
-            @PathVariable Long id) {
+            @PathVariable Long id,
+            Authentication authentication) {
 
-        if (paymentService.findById(id).isEmpty()) {
+        var payment = paymentService.findById(id);
+        if (payment.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
+        authorizationService.require(
+                authorizationService.canManagePayment(
+                        payment.get(), authentication));
 
         paymentService.deletePayment(id);
 

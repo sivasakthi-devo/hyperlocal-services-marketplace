@@ -1,102 +1,80 @@
-# Hyperlocal Services Marketplace - Backend
+# Hyperlocal Services Marketplace
 
-## Project Description
+A full-stack marketplace platform that connects customers with local service providers such as plumbers, electricians, cleaners, and appliance repair professionals.
 
-Backend REST API for the Hyperlocal Services Marketplace.
+## Problem Statement
 
-The system connects customers with local service providers for services such as plumbing, electrical work, cleaning, and appliance repair.
+Customers often struggle to find reliable local service providers, while service providers lack a structured platform to receive and manage service requests.
+
+This project provides a centralized platform for service discovery, provider matching, booking management, payment tracking, and customer reviews.
+
+## Core Features
+
+- Customer registration and login
+- Provider registration and profile management
+- Service category management
+- Provider service and pricing management
+- Customer service requests
+- Provider matching and booking
+- Booking status tracking
+- Payment record management
+- Customer reviews and ratings
+- JWT-based authentication
+- Role-based authorization
+- Global exception handling
+- Input validation
 
 ## Technology Stack
 
+### Frontend
+- React.js
+- TypeScript
+- Vite
+- Bootstrap
+- Axios
+- React Router
+
+### Backend
 - Java 17
 - Spring Boot 3.5.16
 - Spring Security
-- JWT Authentication
+- JWT
 - Spring Data JPA
 - Hibernate
-- PostgreSQL
 - Maven
 
-## Main Modules
+### Database
+- PostgreSQL 18
 
-- Authentication
-- Users
-- Service Categories
-- Provider Profiles
-- Provider Services
-- Service Requests
-- Bookings
-- Payments
-- Reviews
+### Development Tools
+- Visual Studio Code
+- Git
+- GitHub
 
-## Authentication
-
-The backend uses JWT-based authentication.
-
-### Signup
+## Project Structure
 
 ```text
-POST /api/auth/signup
-
-Categories
-GET    /api/categories
-POST   /api/categories
-GET    /api/categories/{id}
-PUT    /api/categories/{id}
-DELETE /api/categories/{id}
-
-Providers
-GET    /api/providers
-GET    /api/providers/{id}
-POST   /api/providers/user/{userId}
-PUT    /api/providers/{id}
-DELETE /api/providers/{id}
-
-Provider Services
-GET    /api/provider-services
-GET    /api/provider-services/{id}
-GET    /api/provider-services/provider/{providerId}
-GET    /api/provider-services/category/{categoryId}
-POST   /api/provider-services/provider/{providerId}/category/{categoryId}
-PUT    /api/provider-services/{id}
-DELETE /api/provider-services/{id}
-
-Service Requests
-GET    /api/service-requests
-GET    /api/service-requests/{id}
-GET    /api/service-requests/customer/{customerId}
-GET    /api/service-requests/category/{categoryId}
-GET    /api/service-requests/status/{status}
-POST   /api/service-requests/customer/{customerId}/category/{categoryId}
-PUT    /api/service-requests/{id}/status
-DELETE /api/service-requests/{id}
-
-
-Bookings
-GET    /api/bookings
-GET    /api/bookings/{id}
-GET    /api/bookings/request/{serviceRequestId}
-GET    /api/bookings/provider/{providerId}
-GET    /api/bookings/status/{status}
-POST   /api/bookings/request/{serviceRequestId}/provider/{providerId}
-PUT    /api/bookings/{id}/status
-DELETE /api/bookings/{id}
-
-Payments
-GET    /api/payments
-GET    /api/payments/{id}
-GET    /api/payments/booking/{bookingId}
-GET    /api/payments/status/{status}
-POST   /api/payments/booking/{bookingId}
-PUT    /api/payments/{id}/status
-DELETE /api/payments/{id}
-
-Reviews
-GET    /api/reviews
-GET    /api/reviews/{id}
-GET    /api/reviews/booking/{bookingId}
-GET    /api/reviews/provider/{providerId}
-GET    /api/reviews/customer/{customerId}
-POST   /api/reviews/booking/{bookingId}/customer/{customerId}/provider/{providerId}
-PUT    /api/reviews/{id}
-DELETE /api/reviews/{id}
+hyperlocal-services-marketplace/
+├── backend/
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/
+│   │   │   └── resources/
+│   │   └── test/
+│   └── pom.xml
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── vite.config.ts
+│
+├── docs/
+│   ├── diagrams/
+│   └── Database_Scheme.md
+│
+├── Problem_Statement.md
+├── .env.example
+├── CHANGELOG.md
+├── LICENSE
+└── README.md

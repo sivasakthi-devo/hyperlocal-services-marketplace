@@ -5,11 +5,13 @@ import com.college.hyperlocal.app.model.entity.ProviderProfile;
 import com.college.hyperlocal.app.model.entity.ProviderService;
 import com.college.hyperlocal.app.model.entity.ServiceCategory;
 import com.college.hyperlocal.app.service.ProviderProfileService;
+import com.college.hyperlocal.app.service.OwnershipAuthorizationService;
 import com.college.hyperlocal.app.service.ProviderServiceService;
 import com.college.hyperlocal.app.service.ServiceCategoryService;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -21,15 +23,18 @@ public class ProviderServiceController {
     private final ProviderServiceService providerServiceService;
     private final ProviderProfileService providerProfileService;
     private final ServiceCategoryService serviceCategoryService;
+    private final OwnershipAuthorizationService authorizationService;
 
     public ProviderServiceController(
             ProviderServiceService providerServiceService,
             ProviderProfileService providerProfileService,
-            ServiceCategoryService serviceCategoryService) {
+            ServiceCategoryService serviceCategoryService,
+            OwnershipAuthorizationService authorizationService) {
 
         this.providerServiceService = providerServiceService;
         this.providerProfileService = providerProfileService;
         this.serviceCategoryService = serviceCategoryService;
+        this.authorizationService = authorizationService;
     }
 
     @GetMapping
@@ -85,7 +90,12 @@ public class ProviderServiceController {
     public ResponseEntity<ProviderServiceResponse> addService(
             @PathVariable Long providerId,
             @PathVariable Long categoryId,
-            @RequestBody ProviderService request) {
+            @RequestBody ProviderService request,
+            Authentication authentication) {
+
+        authorizationService.require(
+                authorizationService.isProviderOwner(
+                        providerId, authentication));
 
         if (providerServiceService
                 .existsByProviderIdAndCategoryId(
@@ -124,10 +134,15 @@ public class ProviderServiceController {
     @PutMapping("/{id}")
     public ResponseEntity<ProviderServiceResponse> updateService(
             @PathVariable Long id,
-            @RequestBody ProviderService request) {
+            @RequestBody ProviderService request,
+            Authentication authentication) {
 
         return providerServiceService.findById(id)
                 .map(existingService -> {
+                    authorizationService.require(
+                            authorizationService.isProviderOwner(
+                                    existingService.getProvider().getId(),
+                                    authentication));
 
                     existingService.setServicePrice(
                             request.getServicePrice()
@@ -153,11 +168,16 @@ public class ProviderServiceController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteService(
-            @PathVariable Long id) {
+            @PathVariable Long id,
+            Authentication authentication) {
 
-        if (providerServiceService.findById(id).isEmpty()) {
+        var service = providerServiceService.findById(id);
+        if (service.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
+        authorizationService.require(
+                authorizationService.isProviderOwner(
+                        service.get().getProvider().getId(), authentication));
 
         providerServiceService.deleteProviderService(id);
 

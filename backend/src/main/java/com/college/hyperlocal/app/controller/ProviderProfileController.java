@@ -3,10 +3,12 @@ package com.college.hyperlocal.app.controller;
 import com.college.hyperlocal.app.dto.ProviderProfileResponse;
 import com.college.hyperlocal.app.model.entity.ProviderProfile;
 import com.college.hyperlocal.app.service.ProviderProfileService;
+import com.college.hyperlocal.app.service.OwnershipAuthorizationService;
 import com.college.hyperlocal.app.service.UserService;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -17,22 +19,28 @@ public class ProviderProfileController {
 
     private final ProviderProfileService providerProfileService;
     private final UserService userService;
+    private final OwnershipAuthorizationService authorizationService;
 
     public ProviderProfileController(
             ProviderProfileService providerProfileService,
-            UserService userService) {
+            UserService userService,
+            OwnershipAuthorizationService authorizationService) {
 
         this.providerProfileService = providerProfileService;
         this.userService = userService;
+        this.authorizationService = authorizationService;
     }
 
     @GetMapping
-    public ResponseEntity<List<ProviderProfileResponse>> getAllProviders() {
+    public ResponseEntity<List<ProviderProfileResponse>> getAllProviders(
+            Authentication authentication) {
 
         List<ProviderProfileResponse> response =
                 providerProfileService.getAllProfiles()
                         .stream()
-                        .map(this::toResponse)
+                        .map(profile -> toResponse(profile,
+                                authorizationService.mayViewProviderContact(
+                                        profile, authentication)))
                         .toList();
 
         return ResponseEntity.ok(response);
@@ -40,11 +48,14 @@ public class ProviderProfileController {
 
     @GetMapping("/{id}")
     public ResponseEntity<ProviderProfileResponse> getProviderById(
-            @PathVariable Long id) {
+            @PathVariable Long id,
+            Authentication authentication) {
 
         return providerProfileService.findById(id)
                 .map(profile ->
-                        ResponseEntity.ok(toResponse(profile))
+                        ResponseEntity.ok(toResponse(profile,
+                                authorizationService.mayViewProviderContact(
+                                        profile, authentication)))
                 )
                 .orElseGet(() ->
                         ResponseEntity.notFound().build()
@@ -53,11 +64,16 @@ public class ProviderProfileController {
 
     @GetMapping("/user/{userId}")
     public ResponseEntity<ProviderProfileResponse> getProviderByUserId(
-            @PathVariable Long userId) {
+            @PathVariable Long userId,
+            Authentication authentication) {
+
+        authorizationService.require(
+                authorizationService.canAccessProviderByUserId(
+                        userId, authentication));
 
         return providerProfileService.findByUserId(userId)
                 .map(profile ->
-                        ResponseEntity.ok(toResponse(profile))
+                        ResponseEntity.ok(toResponse(profile, true))
                 )
                 .orElseGet(() ->
                         ResponseEntity.notFound().build()
@@ -67,7 +83,12 @@ public class ProviderProfileController {
     @PostMapping("/user/{userId}")
     public ResponseEntity<ProviderProfileResponse> createProviderProfile(
             @PathVariable Long userId,
-            @RequestBody ProviderProfile profile) {
+            @RequestBody ProviderProfile profile,
+            Authentication authentication) {
+
+        authorizationService.require(
+                authorizationService.isProviderUserOwner(
+                        userId, authentication));
 
         if (providerProfileService.existsByUserId(userId)) {
             return ResponseEntity
@@ -85,7 +106,7 @@ public class ProviderProfileController {
 
                     return ResponseEntity
                             .status(HttpStatus.CREATED)
-                            .body(toResponse(savedProfile));
+                            .body(toResponse(savedProfile, true));
                 })
                 .orElseGet(() ->
                         ResponseEntity.notFound().build()
@@ -95,10 +116,14 @@ public class ProviderProfileController {
     @PutMapping("/{id}")
     public ResponseEntity<ProviderProfileResponse> updateProviderProfile(
             @PathVariable Long id,
-            @RequestBody ProviderProfile profile) {
+            @RequestBody ProviderProfile profile,
+            Authentication authentication) {
 
         return providerProfileService.findById(id)
                 .map(existingProfile -> {
+                    authorizationService.require(
+                            authorizationService.isProviderOwner(
+                                    id, authentication));
 
                     existingProfile.setPhone(profile.getPhone());
                     existingProfile.setBio(profile.getBio());
@@ -109,7 +134,7 @@ public class ProviderProfileController {
                             providerProfileService.saveProfile(existingProfile);
 
                     return ResponseEntity.ok(
-                            toResponse(updatedProfile)
+                            toResponse(updatedProfile, true)
                     );
                 })
                 .orElseGet(() ->
@@ -119,11 +144,15 @@ public class ProviderProfileController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteProviderProfile(
-            @PathVariable Long id) {
+            @PathVariable Long id,
+            Authentication authentication) {
 
-        if (providerProfileService.findById(id).isEmpty()) {
+        var profile = providerProfileService.findById(id);
+        if (profile.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
+        authorizationService.require(
+                authorizationService.isProviderOwner(id, authentication));
 
         providerProfileService.deleteProfile(id);
 
@@ -131,14 +160,15 @@ public class ProviderProfileController {
     }
 
     private ProviderProfileResponse toResponse(
-            ProviderProfile profile) {
+            ProviderProfile profile,
+            boolean mayViewContact) {
 
         return new ProviderProfileResponse(
                 profile.getId(),
                 profile.getUser().getId(),
                 profile.getUser().getName(),
-                profile.getUser().getEmail(),
-                profile.getPhone(),
+                mayViewContact ? profile.getUser().getEmail() : null,
+                mayViewContact ? profile.getPhone() : null,
                 profile.getBio(),
                 profile.getLocation(),
                 profile.getAvailable(),

@@ -9,9 +9,13 @@ import com.college.hyperlocal.app.model.entity.User;
 import com.college.hyperlocal.app.service.JwtService;
 import com.college.hyperlocal.app.service.UserService;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.Locale;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -35,14 +39,25 @@ public class AuthController {
     public ResponseEntity<ApiResponse<UserResponse>> signup(
             @Valid @RequestBody SignupRequest request) {
 
+        String normalizedEmail = request.getEmail().trim().toLowerCase(Locale.ROOT);
+        if (userService.existsByEmail(normalizedEmail)) {
+            return ResponseEntity
+                    .status(HttpStatus.CONFLICT)
+                    .body(new ApiResponse<>(
+                            false,
+                            null,
+                            "Email is already registered"
+                    ));
+        }
+
         User user = new User();
 
-        user.setName(request.getName());
-        user.setEmail(request.getEmail());
+        user.setName(request.getName().trim());
+        user.setEmail(normalizedEmail);
         user.setPassword(
                 passwordEncoder.encode(request.getPassword())
         );
-        user.setRole(request.getRole());
+        user.setRole(request.getRole().trim().toUpperCase(Locale.ROOT));
 
         User savedUser = userService.saveUser(user);
 
@@ -53,7 +68,7 @@ public class AuthController {
                 savedUser.getRole()
         );
 
-        return ResponseEntity.ok(
+        return ResponseEntity.status(HttpStatus.CREATED).body(
                 new ApiResponse<>(
                         true,
                         response,
@@ -66,16 +81,21 @@ public class AuthController {
     public ResponseEntity<ApiResponse<AuthResponse>> login(
             @Valid @RequestBody AuthRequest request) {
 
-        User user = userService.findByEmail(request.getEmail())
+        String normalizedEmail = request.getEmail().trim().toLowerCase(Locale.ROOT);
+        User user = userService.findByEmail(normalizedEmail)
                 .orElseThrow(() ->
-                        new RuntimeException("Invalid email or password")
+                        new ResponseStatusException(
+                                HttpStatus.UNAUTHORIZED,
+                                "Invalid email or password")
                 );
 
         if (!passwordEncoder.matches(
                 request.getPassword(),
                 user.getPassword())) {
 
-            throw new RuntimeException("Invalid email or password");
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Invalid email or password");
         }
 
         String token = jwtService.generateToken(

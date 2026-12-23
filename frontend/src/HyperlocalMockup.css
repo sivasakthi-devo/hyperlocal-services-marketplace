@@ -1,0 +1,1058 @@
+/* ========================================================
+   HYPERLOCAL MOCKUP SHOWCASE - EXACT MATCH TO IMAGE
+   Midnight Dark Slate + Neon Electric Cyan (#00f0d2)
+   ======================================================== */
+
+.mockup-root {
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 20%, #161e2e 0%, #0d121c 65%, #080c14 100%);
+  color: #f0f4fc;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 20px 48px;
+  box-sizing: border-box;
+}
+
+/* Header Bar */
+.mockup-top-nav {
+  max-width: 1380px;
+  width: 100%;
+  margin: 0 auto 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  background: rgba(21, 28, 42, 0.7);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 14px 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.mockup-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mockup-brand-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #00f0d2 0%, #00b894 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0c121d;
+  font-size: 20px;
+  font-weight: 800;
+  box-shadow: 0 0 20px rgba(0, 240, 210, 0.4);
+}
+
+.mockup-brand-text h1 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+
+.mockup-brand-text p {
+  font-size: 11px;
+  color: #00f0d2;
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.mockup-view-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #121824;
+  padding: 4px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.mockup-tab-btn {
+  background: transparent;
+  color: #8b9bb2;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.mockup-tab-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.mockup-tab-btn.active {
+  background: #00f0d2;
+  color: #0c121d;
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(0, 240, 210, 0.35);
+}
+
+.mockup-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mockup-action-btn {
+  background: rgba(0, 240, 210, 0.12);
+  color: #00f0d2;
+  border: 1px solid rgba(0, 240, 210, 0.3);
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mockup-action-btn:hover {
+  background: #00f0d2;
+  color: #0c121d;
+  box-shadow: 0 0 15px rgba(0, 240, 210, 0.4);
+}
+
+.mockup-logout-btn {
+  background: transparent;
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.mockup-logout-btn:hover {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+/* Showcase Grid of 3 Phones */
+.mockup-phones-container {
+  max-width: 1380px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+/* Individual Phone Shell */
+.phone-frame {
+  width: 360px;
+  max-width: 100%;
+  min-height: 740px;
+  background: #141b27;
+  border-radius: 38px;
+  padding: 24px 20px 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border: 1.5px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.75), 0 0 30px rgba(0, 240, 210, 0.04);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.phone-frame:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 70px -10px rgba(0, 0, 0, 0.85), 0 0 35px rgba(0, 240, 210, 0.09);
+  border-color: rgba(0, 240, 210, 0.25);
+}
+
+/* Top Notch / Header in Phone */
+.phone-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.phone-user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.phone-avatar-wrapper {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #1a2232;
+  border: 2px solid #00f0d2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 15px rgba(0, 240, 210, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.phone-avatar-icon {
+  width: 26px;
+  height: 26px;
+  fill: #00f0d2;
+}
+
+.phone-user-text .phone-user-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.phone-user-text .phone-user-role {
+  font-size: 11px;
+  color: #8b9bb2;
+  margin: 2px 0 0;
+}
+
+.phone-menu-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #1d2536;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.phone-menu-btn:hover {
+  background: #253046;
+  border-color: rgba(0, 240, 210, 0.3);
+}
+
+.phone-menu-bar {
+  width: 18px;
+  height: 2.5px;
+  background: #ffffff;
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+
+.phone-menu-bar.short {
+  width: 12px;
+}
+
+/* Phone 1: Subtitle / Intro text */
+.phone-intro-text {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #8392aa;
+  margin-bottom: 18px;
+}
+
+/* ===================================================
+   SCREEN 1: TURQUOISE FEATURE CARD
+   =================================================== */
+.cyan-feature-card {
+  background: linear-gradient(135deg, #00f0d2 0%, #00e0c0 50%, #00b89e 100%);
+  border-radius: 20px;
+  padding: 18px 20px;
+  color: #0b1523;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(0, 240, 210, 0.3);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cyan-feature-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(0, 240, 210, 0.45);
+}
+
+/* Geometric polygon facet pattern overlay */
+.cyan-feature-card::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 140px;
+  height: 140px;
+  background: rgba(255, 255, 255, 0.12);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.cyan-feature-card::after {
+  content: '';
+  position: absolute;
+  bottom: -40px;
+  left: 20px;
+  width: 120px;
+  height: 120px;
+  background: rgba(0, 0, 0, 0.05);
+  transform: rotate(25deg);
+  pointer-events: none;
+}
+
+.cyan-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.cyan-card-tag {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #07463b;
+  text-transform: uppercase;
+}
+
+.cyan-card-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: #0b1523;
+  margin-top: 2px;
+}
+
+.cyan-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  position: relative;
+  z-index: 1;
+}
+
+.cyan-card-metric {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.cyan-card-metric-val {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+  color: #0b1523;
+}
+
+.cyan-card-metric-lbl {
+  font-size: 11px;
+  font-weight: 600;
+  color: #0d3830;
+}
+
+.cyan-card-pill-btn {
+  background: #0d1726;
+  color: #ffffff;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.cyan-card-pill-btn:hover {
+  background: #17243b;
+  transform: scale(1.04);
+}
+
+/* ===================================================
+   SCREEN 1: 2x2 FEATURE GRID
+   =================================================== */
+.phone-grid-2x2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.grid-card-item {
+  background: #1a2232;
+  border-radius: 18px;
+  padding: 16px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.grid-card-item:hover {
+  background: #202b3e;
+  border-color: rgba(0, 240, 210, 0.25);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.grid-card-item.active {
+  border-color: #00f0d2;
+  background: #1f2c42;
+}
+
+.grid-card-icon-pill {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: rgba(0, 240, 210, 0.12);
+  color: #00f0d2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.grid-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.grid-card-sub {
+  font-size: 10.5px;
+  color: #8392aa;
+  margin-bottom: 4px;
+}
+
+.grid-card-tag {
+  font-size: 10px;
+  color: #00f0d2;
+  font-weight: 600;
+  margin-top: auto;
+}
+
+/* ===================================================
+   SCREEN 2: ANALYTICS & RECENT ACTIVITY
+   =================================================== */
+.phone-balance-hero {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.phone-balance-amount {
+  font-size: 32px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+  margin-bottom: 12px;
+}
+
+.phone-stat-pills {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+
+.phone-stat-pill-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.phone-stat-arrow-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #1a2232;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.phone-stat-arrow-circle.up {
+  color: #00f0d2;
+  border-color: rgba(0, 240, 210, 0.3);
+}
+
+.phone-stat-arrow-circle.down {
+  color: #94a3b8;
+}
+
+.phone-stat-text-val {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.phone-stat-text-lbl {
+  font-size: 9.5px;
+  color: #8392aa;
+}
+
+/* Neon Curve Chart Card */
+.neon-chart-card {
+  background: #182030;
+  border-radius: 20px;
+  padding: 16px 14px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.chart-header-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 6px;
+}
+
+.chart-pin-badge {
+  background: #121824;
+  border: 1px solid #00f0d2;
+  color: #00f0d2;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 240, 210, 0.25);
+}
+
+.neon-svg-container {
+  width: 100%;
+  height: 110px;
+  position: relative;
+  overflow: visible;
+}
+
+.chart-month-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 10px 4px;
+}
+
+.chart-month-btn {
+  background: transparent;
+  color: #8392aa;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: all 0.2s;
+}
+
+.chart-month-btn:hover {
+  color: #ffffff;
+}
+
+.chart-month-btn.active {
+  color: #00f0d2;
+  font-weight: 700;
+}
+
+.chart-month-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #00f0d2;
+  box-shadow: 0 0 8px #00f0d2;
+}
+
+/* Activity / Transactions List */
+.phone-activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+  max-height: 180px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.activity-item-card {
+  background: #182030;
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  transition: all 0.2s;
+}
+
+.activity-item-card:hover {
+  background: #1e283c;
+  border-color: rgba(0, 240, 210, 0.2);
+}
+
+.activity-left-col {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.activity-icon-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #00f0d2;
+  color: #0b1523;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: bold;
+  box-shadow: 0 0 12px rgba(0, 240, 210, 0.3);
+}
+
+.activity-details-text .activity-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.activity-details-text .activity-sub {
+  font-size: 10.5px;
+  color: #8392aa;
+  margin: 2px 0 0;
+}
+
+.activity-right-col {
+  text-align: right;
+}
+
+.activity-price {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.activity-price.negative {
+  color: #f1f5f9;
+}
+
+.activity-price.positive {
+  color: #00f0d2;
+}
+
+.activity-date {
+  font-size: 10px;
+  color: #8392aa;
+  margin-top: 2px;
+}
+
+/* ===================================================
+   SCREEN 3: VIRTUAL CARD & BAR CHART
+   =================================================== */
+.cyan-digital-card {
+  background: linear-gradient(135deg, #00f0d2 0%, #00d2b4 50%, #00ad94 100%);
+  border-radius: 20px;
+  padding: 18px 20px;
+  color: #0b1523;
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 14px 32px rgba(0, 240, 210, 0.35);
+  height: 165px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cyan-digital-card::before {
+  content: '';
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 150px;
+  height: 150px;
+  background: rgba(255, 255, 255, 0.15);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.card-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.card-bank-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0b1523;
+}
+
+.card-type-badge {
+  border: 1.5px solid #0b1523;
+  border-radius: 6px;
+  padding: 1px 7px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #0b1523;
+}
+
+.card-number-row {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #0b1523;
+  position: relative;
+  z-index: 1;
+}
+
+.card-bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  position: relative;
+  z-index: 1;
+}
+
+.card-holder-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0b1523;
+  line-height: 1.1;
+}
+
+.card-holder-sub {
+  font-size: 9.5px;
+  color: #07463b;
+}
+
+.card-expiry-val {
+  font-size: 11px;
+  font-weight: 700;
+  color: #0b1523;
+}
+
+.card-expiry-lbl {
+  font-size: 9px;
+  color: #07463b;
+}
+
+/* Quick Action / Add Card */
+.quick-action-card-btn {
+  background: #182030;
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 16px;
+  width: 100%;
+  text-align: left;
+}
+
+.quick-action-card-btn:hover {
+  background: #202b3e;
+  border-color: rgba(0, 240, 210, 0.25);
+}
+
+.quick-action-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #00f0d2;
+  color: #0b1523;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: bold;
+  box-shadow: 0 0 12px rgba(0, 240, 210, 0.35);
+}
+
+.quick-action-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.quick-action-sub {
+  font-size: 10.5px;
+  color: #8392aa;
+}
+
+/* Dual Bar Frequency Chart */
+.bar-frequency-card {
+  background: #182030;
+  border-radius: 20px;
+  padding: 16px 14px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  margin-bottom: 20px;
+}
+
+.bar-chart-visual {
+  height: 80px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 0 10px 10px;
+}
+
+.bar-pair-group {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 100%;
+}
+
+.bar-single-col {
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #00f0d2 0%, #00a892 100%);
+  box-shadow: 0 0 6px rgba(0, 240, 210, 0.3);
+  transition: height 0.4s ease;
+}
+
+.bar-single-col.secondary {
+  opacity: 0.5;
+}
+
+.year-selector-row {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 10px;
+}
+
+.year-tab-btn {
+  background: transparent;
+  color: #8392aa;
+  font-size: 12px;
+  font-weight: 600;
+  position: relative;
+  padding-bottom: 4px;
+  transition: all 0.2s;
+}
+
+.year-tab-btn:hover {
+  color: #ffffff;
+}
+
+.year-tab-btn.active {
+  color: #00f0d2;
+  font-weight: 700;
+}
+
+.year-tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 20%;
+  width: 60%;
+  height: 2px;
+  background: #00f0d2;
+  box-shadow: 0 0 6px #00f0d2;
+  border-radius: 2px;
+}
+
+/* ===================================================
+   FLOATING BOTTOM DOCK
+   =================================================== */
+.phone-bottom-dock {
+  background: #121824;
+  border-radius: 28px;
+  height: 58px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  margin-top: auto;
+  position: relative;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.dock-action-btn {
+  background: transparent;
+  color: #8392aa;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  padding: 6px;
+}
+
+.dock-action-btn:hover {
+  color: #00f0d2;
+  transform: scale(1.15);
+}
+
+.dock-home-fab {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #00f0d2;
+  color: #0b1523;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: bold;
+  transform: translateY(-14px);
+  box-shadow: 0 4px 20px rgba(0, 240, 210, 0.65), 0 0 10px rgba(0, 240, 210, 0.3);
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+}
+
+.dock-home-fab:hover {
+  transform: translateY(-16px) scale(1.08);
+  box-shadow: 0 6px 26px rgba(0, 240, 210, 0.85);
+}
+
+/* Modal styling in dark theme */
+.mockup-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 12, 19, 0.8);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.mockup-modal-card {
+  background: #141b28;
+  border: 1px solid rgba(0, 240, 210, 0.3);
+  border-radius: 26px;
+  width: 480px;
+  max-width: 100%;
+  padding: 28px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(0, 240, 210, 0.15);
+}
+
+.mockup-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.mockup-modal-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.mockup-modal-close {
+  background: transparent;
+  color: #8392aa;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.mockup-modal-close:hover {
+  color: #00f0d2;
+}
+
+.mockup-form-group {
+  margin-bottom: 16px;
+}
+
+.mockup-form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #8392aa;
+  margin-bottom: 6px;
+}
+
+.mockup-input,
+.mockup-select,
+.mockup-textarea {
+  width: 100%;
+  background: #1a2232;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 10px 14px;
+  color: #ffffff;
+  font-size: 13.5px;
+  outline: none;
+  transition: all 0.2s;
+  box-sizing: border-box;
+}
+
+.mockup-input:focus,
+.mockup-select:focus,
+.mockup-textarea:focus {
+  border-color: #00f0d2;
+  box-shadow: 0 0 15px rgba(0, 240, 210, 0.25);
+  background: #1f2a3e;
+}
+
+.mockup-btn-primary {
+  width: 100%;
+  background: #00f0d2;
+  color: #0c121d;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0, 240, 210, 0.4);
+  transition: all 0.2s;
+}
+
+.mockup-btn-primary:hover {
+  background: #00e0c0;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(0, 240, 210, 0.6);
+}
+
+/* Responsive */
+@media (max-width: 1180px) {
+  .mockup-phones-container {
+    gap: 20px;
+  }
+  .phone-frame {
+    width: 340px;
+  }
+}
+
+@media (max-width: 768px) {
+  .mockup-root {
+    padding: 16px 12px 36px;
+  }
+  .mockup-top-nav {
+    padding: 12px 16px;
+  }
+  .phone-frame {
+    width: 100%;
+    min-height: auto;
+  }
+}

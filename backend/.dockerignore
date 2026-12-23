@@ -1,0 +1,9 @@
+target/
+.mvn/
+mvnw
+mvnw.cmd
+*.log
+*error*.txt
+.git
+.gitignore
+README.md

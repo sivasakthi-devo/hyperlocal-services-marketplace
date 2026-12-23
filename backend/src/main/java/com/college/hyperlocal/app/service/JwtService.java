@@ -20,9 +20,16 @@ public class JwtService {
             @Value("${jwt.secret}") String secretKey,
             @Value("${jwt.expiration-ms:86400000}") long expirationTime) {
 
-        this.key = Keys.hmacShaKeyFor(
-                secretKey.getBytes(StandardCharsets.UTF_8)
-        );
+        if (secretKey == null || secretKey.isBlank()) {
+            throw new IllegalStateException("JWT_SECRET must be configured and non-empty");
+        }
+
+        byte[] keyBytes = secretKey.getBytes(StandardCharsets.UTF_8);
+        if (keyBytes.length < 32) {
+            throw new IllegalStateException("JWT_SECRET must be at least 32 bytes (256 bits) long");
+        }
+
+        this.key = Keys.hmacShaKeyFor(keyBytes);
 
         this.expirationTime = expirationTime;
     }

@@ -25,6 +25,9 @@ public class Payment {
     private String status;
 
     @Column(nullable = false)
+    private LocalDateTime createdAt;
+
+    @Column(nullable = false)
     private LocalDateTime paidAt;
 
     public Payment() {
@@ -40,14 +43,19 @@ public class Payment {
         this.amount = amount;
         this.paymentMethod = paymentMethod;
         this.status = status;
-        this.paidAt = LocalDateTime.now();
+        this.createdAt = LocalDateTime.now();
+        this.paidAt = this.createdAt;
     }
 
     @PrePersist
     protected void onCreate() {
+        LocalDateTime now = LocalDateTime.now();
 
+        if (createdAt == null) {
+            createdAt = now;
+        }
         if (paidAt == null) {
-            paidAt = LocalDateTime.now();
+            paidAt = now;
         }
 
         if (status == null || status.isBlank()) {
@@ -101,5 +109,13 @@ public class Payment {
 
     public void setPaidAt(LocalDateTime paidAt) {
         this.paidAt = paidAt;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
     }
 }

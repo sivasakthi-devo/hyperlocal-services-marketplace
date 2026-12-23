@@ -3,6 +3,7 @@ package com.college.hyperlocal.app.dto;
 public class AuthResponse {
 
     private String token;
+    private Long id;
     private Long userId;
     private String name;
     private String email;
@@ -19,6 +20,7 @@ public class AuthResponse {
             String role) {
 
         this.token = token;
+        this.id = userId;
         this.userId = userId;
         this.name = name;
         this.email = email;
@@ -33,12 +35,26 @@ public class AuthResponse {
         this.token = token;
     }
 
+    public Long getId() {
+        return id != null ? id : userId;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+        if (this.userId == null) {
+            this.userId = id;
+        }
+    }
+
     public Long getUserId() {
-        return userId;
+        return userId != null ? userId : id;
     }
 
     public void setUserId(Long userId) {
         this.userId = userId;
+        if (this.id == null) {
+            this.id = userId;
+        }
     }
 
     public String getName() {

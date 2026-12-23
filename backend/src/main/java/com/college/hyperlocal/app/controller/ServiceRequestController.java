@@ -7,9 +7,11 @@ import com.college.hyperlocal.app.model.entity.User;
 import com.college.hyperlocal.app.service.ServiceCategoryService;
 import com.college.hyperlocal.app.service.ServiceRequestService;
 import com.college.hyperlocal.app.service.UserService;
+import com.college.hyperlocal.app.service.OwnershipAuthorizationService;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -21,23 +23,29 @@ public class ServiceRequestController {
     private final ServiceRequestService serviceRequestService;
     private final UserService userService;
     private final ServiceCategoryService serviceCategoryService;
+    private final OwnershipAuthorizationService authorizationService;
 
     public ServiceRequestController(
             ServiceRequestService serviceRequestService,
             UserService userService,
-            ServiceCategoryService serviceCategoryService) {
+            ServiceCategoryService serviceCategoryService,
+            OwnershipAuthorizationService authorizationService) {
 
         this.serviceRequestService = serviceRequestService;
         this.userService = userService;
         this.serviceCategoryService = serviceCategoryService;
+        this.authorizationService = authorizationService;
     }
 
     @GetMapping
-    public ResponseEntity<List<ServiceRequestResponse>> getAllRequests() {
+    public ResponseEntity<List<ServiceRequestResponse>> getAllRequests(
+            Authentication authentication) {
 
         List<ServiceRequestResponse> response =
                 serviceRequestService.getAllRequests()
                         .stream()
+                        .filter(request -> authorizationService
+                                .canAccessRequest(request, authentication))
                         .map(this::toResponse)
                         .toList();
 
@@ -46,18 +54,27 @@ public class ServiceRequestController {
 
     @GetMapping("/{id}")
     public ResponseEntity<ServiceRequestResponse> getRequestById(
-            @PathVariable Long id) {
+            @PathVariable Long id,
+            Authentication authentication) {
 
-        return serviceRequestService.findById(id)
-                .map(request ->
-                        ResponseEntity.ok(toResponse(request)))
-                .orElseGet(() ->
-                        ResponseEntity.notFound().build());
+        var request = serviceRequestService.findById(id);
+        if (request.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+        authorizationService.require(
+                authorizationService.canAccessRequest(
+                        request.get(), authentication));
+        return ResponseEntity.ok(toResponse(request.get()));
     }
 
     @GetMapping("/customer/{customerId}")
     public ResponseEntity<List<ServiceRequestResponse>> getRequestsByCustomer(
-            @PathVariable Long customerId) {
+            @PathVariable Long customerId,
+            Authentication authentication) {
+
+        authorizationService.require(
+                authorizationService.canAccessCustomerOwnedResources(
+                        customerId, authentication));
 
         List<ServiceRequestResponse> response =
                 serviceRequestService.findByCustomerId(customerId)
@@ -70,11 +87,14 @@ public class ServiceRequestController {
 
     @GetMapping("/category/{categoryId}")
     public ResponseEntity<List<ServiceRequestResponse>> getRequestsByCategory(
-            @PathVariable Long categoryId) {
+            @PathVariable Long categoryId,
+            Authentication authentication) {
 
         List<ServiceRequestResponse> response =
                 serviceRequestService.findByCategoryId(categoryId)
                         .stream()
+                        .filter(request -> authorizationService
+                                .canAccessRequest(request, authentication))
                         .map(this::toResponse)
                         .toList();
 
@@ -83,11 +103,14 @@ public class ServiceRequestController {
 
     @GetMapping("/status/{status}")
     public ResponseEntity<List<ServiceRequestResponse>> getRequestsByStatus(
-            @PathVariable String status) {
+            @PathVariable String status,
+            Authentication authentication) {
 
         List<ServiceRequestResponse> response =
                 serviceRequestService.findByStatus(status)
                         .stream()
+                        .filter(request -> authorizationService
+                                .canAccessRequest(request, authentication))
                         .map(this::toResponse)
                         .toList();
 
@@ -98,7 +121,12 @@ public class ServiceRequestController {
     public ResponseEntity<ServiceRequestResponse> createRequest(
             @PathVariable Long customerId,
             @PathVariable Long categoryId,
-            @RequestBody ServiceRequest request) {
+            @RequestBody ServiceRequest request,
+            Authentication authentication) {
+
+        authorizationService.require(
+                authorizationService.isCustomerOwner(
+                        customerId, authentication));
 
         var customer = userService.findById(customerId);
         var category = serviceCategoryService.findById(categoryId);
@@ -125,10 +153,14 @@ public class ServiceRequestController {
     @PutMapping("/{id}/status")
     public ResponseEntity<ServiceRequestResponse> updateStatus(
             @PathVariable Long id,
-            @RequestParam String status) {
+            @RequestParam String status,
+            Authentication authentication) {
 
         return serviceRequestService.findById(id)
                 .map(existingRequest -> {
+                    authorizationService.require(
+                            authorizationService.canUpdateRequestStatus(
+                                    existingRequest, status, authentication));
 
                     existingRequest.setStatus(status);
 
@@ -145,11 +177,16 @@ public class ServiceRequestController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteRequest(
-            @PathVariable Long id) {
+            @PathVariable Long id,
+            Authentication authentication) {
 
-        if (serviceRequestService.findById(id).isEmpty()) {
+        var request = serviceRequestService.findById(id);
+        if (request.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
+        authorizationService.require(
+                authorizationService.canDeleteRequest(
+                        request.get(), authentication));
 
         serviceRequestService.deleteRequest(id);
 
